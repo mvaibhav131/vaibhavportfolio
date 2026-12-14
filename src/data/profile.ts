@@ -73,15 +73,15 @@ export const socials: SocialLink[] = [
   {
     id: "instagram",
     name: "Instagram",
-    href: "https://www.instagram.com/vaibhavmore1997/",
+    href: "https://www.instagram.com/mvaibhav131/",
     icon: "mdi:instagram",
   },
-  {
-    id: "facebook",
-    name: "Facebook",
-    href: "https://www.facebook.com/mvaibhav131/",
-    icon: "mdi:facebook",
-  },
+  // {
+  //   id: "facebook",
+  //   name: "Facebook",
+  //   href: "https://www.facebook.com/mvaibhav131/",
+  //   icon: "mdi:facebook",
+  // },
   {
     id: "email",
     name: "Email",
