@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" class="dark" data-accent="violet">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Vaibhav More | Senior Full Stack &amp; AI Engineer</title>
+    <meta
+      name="description"
+      content="Vaibhav More - Senior Full Stack &amp; AI Engineer from Pune, India. TypeScript, Azure, AWS, agentic AI (RAG, MCP, LangChain), architecture and technical leadership. Explore projects and chat with my AI assistant."
+    />
+    <meta name="author" content="Vaibhav More" />
+    <meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://vaibhavmore.in/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vaibhav More" />
+    <meta
+      property="og:title"
+      content="Vaibhav More | Senior Full Stack &amp; AI Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Senior Full Stack &amp; AI Engineer building scalable TypeScript products on Azure and AWS, and agentic AI systems."
+    />
+    <meta property="og:url" content="https://vaibhavmore.in/" />
+    <meta property="og:image" content="https://vaibhavmore.in/icons/desc.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/icons/vaibhav-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vaibhav More",
+        "url": "https://vaibhavmore.in/",
+        "jobTitle": "Senior Full Stack & AI Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/mvaibhav131",
+          "https://www.linkedin.com/in/vaibhav131/"
+        ]
+      }
+    </script>
+
+    <script>
+      // Runs before first paint: restores the saved theme and migrates old "#/route" links.
+      (function () {
+        try {
+          var h = location.hash;
+          if (h && h.indexOf("#/") === 0) {
+            var next = h.slice(1);
+            history.replaceState(null, "", next === "/splash" ? "/" : next);
+          }
+          var saved =
+            JSON.parse(localStorage.getItem("portfolio-theme-v2") || "{}").state || {};
+          var mode = saved.mode || "dark";
+          var dark =
+            mode === "dark" ||
+            (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.classList.toggle("dark", dark);
+          root.dataset.accent = saved.accent || "violet";
+        } catch (e) {
+          /* keep defaults */
+        }
+      })();
+    </script>
+
+    <script>
+      // Analytics loads after the page is interactive and never on data-saver connections,
+      // so it cannot compete with content on slow networks.
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-NQX90TPWMF");
+      addEventListener("load", function () {
+        var c = navigator.connection;
+        if (c && c.saveData) return;
+        setTimeout(function () {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-NQX90TPWMF";
+          document.head.appendChild(s);
+        }, 3000);
+      });
+    </script>
+    <style>
+      /* Launch splash: painted before any JS so mobile never shows a blank screen. */
+      html {
+        --b1: #8b5cf6;
+        --b2: #d946ef;
+      }
+      html[data-accent="blue"] {
+        --b1: #3b82f6;
+        --b2: #06b6d4;
+      }
+      html[data-accent="emerald"] {
+        --b1: #10b981;
+        --b2: #84cc16;
+      }
+      html[data-accent="rose"] {
+        --b1: #f43f5e;
+        --b2: #f97316;
+      }
+      html[data-accent="amber"] {
+        --b1: #f59e0b;
+        --b2: #ef4444;
+      }
+      html[data-accent="cyan"] {
+        --b1: #06b6d4;
+        --b2: #3b82f6;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #f7f7fb;
+        color: #0b0b12;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s;
+      }
+      .dark #boot {
+        background: #0b0b12;
+        color: #f4f4fb;
+      }
+      #boot.boot-hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #boot .b-wrap {
+        display: grid;
+        justify-items: center;
+        gap: 20px;
+      }
+      #boot .b-photo {
+        width: 112px;
+        height: 112px;
+        padding: 3px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--b1), var(--b2));
+        box-shadow: 0 14px 38px -8px var(--b1);
+        animation: b-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #boot .b-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: top;
+        background: #1a1a26;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      #boot .b-photo img.on {
+        opacity: 1;
+      }
+      #boot .b-name {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        opacity: 0.75;
+        animation: b-fade 0.6s 0.5s ease both;
+      }
+      #boot .b-bar {
+        width: 112px;
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(127, 127, 140, 0.25);
+      }
+      #boot .b-bar i {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--b1), var(--b2));
+        animation: b-slide 1.1s ease-in-out infinite;
+      }
+      @keyframes b-pop {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+      }
+      @keyframes b-fade {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      @keyframes b-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(260%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .b-photo,
+        #boot .b-name,
+        #boot .b-bar i {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript
+      ><style>
+        #boot {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <div id="boot" role="status" aria-label="Loading">
+      <div class="b-wrap">
+        <span class="b-photo"
+          ><img
+            src="/src/assets/images/vaibhavmore_hd.png"
+            alt=""
+            width="106"
+            height="106"
+            decoding="async"
+            fetchpriority="high"
+            onload="this.classList.add('on')"
+        /></span>
+        <span class="b-name">Vaibhav More</span>
+        <span class="b-bar"><i></i></span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

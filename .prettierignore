@@ -1,6 +1,11 @@
-.github
-images
+dist
+coverage
 node_modules
-build
+pnpm-lock.yaml
+package-lock.json
 public
-*.json
+resume
+pdf_extract
+images
+src/data/generated
+*.pdf
