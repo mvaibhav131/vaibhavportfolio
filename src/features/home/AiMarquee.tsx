@@ -5,6 +5,8 @@ const ids = [
   "openai",
   "claude",
   "gemini",
+  "deepseek",
+  "openrouter",
   "langchain",
   "langgraph",
   "mcp",

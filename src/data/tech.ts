@@ -106,6 +106,8 @@ export const tech = {
   openai: { label: "OpenAI", icon: "logos:openai-icon", invertOnDark: true },
   claude: { label: "Claude", icon: "devicon:claude" },
   gemini: { label: "Gemini", icon: "logos:google-gemini" },
+  openrouter: { label: "OpenRouter", icon: "simple-icons:openrouter", tone: "fg" },
+  deepseek: { label: "DeepSeek", icon: "logos:deepseek-icon" },
   langchain: { label: "LangChain", icon: "logos:langchain-icon", invertOnDark: true },
   langgraph: { label: "LangGraph", icon: "simple-icons:langgraph", tone: "fg" },
   mcp: { label: "MCP", icon: "simple-icons:modelcontextprotocol", tone: "fg" },

@@ -7,12 +7,12 @@ export const skills: SkillCategory[] = [
     label: "AI & Agents",
     blurb: "Designing LLM-powered features and building AI-first.",
     keywords:
-      "ai artificial intelligence llm genai generative agentic agent agents rag mcp langchain langgraph cursor copilot claude openai prompt embeddings vector",
+      "ai artificial intelligence llm genai generative agentic agent agents rag mcp langchain langgraph cursor copilot claude openai gemini deepseek openrouter prompt embeddings vector",
     highlights: [
       "Retrieval-Augmented Generation (RAG): chunking, embeddings, vector search (pgvector, Pinecone, Chroma) and grounded, cited answers.",
       "Agentic workflows with LangChain and LangGraph: tool/function calling, multi-step planning, memory and human-in-the-loop control.",
       "Model Context Protocol (MCP): building and consuming MCP servers so agents get safe, structured access to tools and data.",
-      "LLM integration with OpenAI, Claude and Gemini: streaming UIs, structured output, prompt and context engineering.",
+      "LLM integration with OpenAI, Claude, Gemini and DeepSeek, with multi-model routing through the OpenRouter API: streaming UIs, structured output, prompt and context engineering.",
       "Evaluation and guardrails: eval sets, prompt regression tests, output validation, cost and latency budgets.",
       "AI-assisted development with Cursor, GitHub Copilot and Claude Code: spec-first prompting, agent-driven refactors and test generation — always behind human review.",
     ],
@@ -20,6 +20,8 @@ export const skills: SkillCategory[] = [
       "openai",
       "claude",
       "gemini",
+      "deepseek",
+      "openrouter",
       "langchain",
       "langgraph",
       "mcp",

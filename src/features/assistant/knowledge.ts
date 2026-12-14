@@ -45,8 +45,8 @@ export function buildKnowledge(): KnowledgeChunk[] {
     id: "ai-engineering",
     title: "AI and agentic engineering skills",
     keywords:
-      "ai artificial intelligence llm genai generative agentic agent agents rag retrieval mcp model context protocol langchain langgraph prompt embeddings vector openai claude gemini evals guardrails",
-    answer: `Vaibhav works with agentic AI: ${labels(["rag", "agents", "langchain", "langgraph", "mcp", "toolcalling", "embeddings", "pgvector", "openai", "claude", "gemini"])}.\n• RAG pipelines with embeddings and vector search\n• Agents with tool calling, planning and human-in-the-loop control\n• MCP servers to give agents safe access to tools and data\n• Evals and guardrails for reliable LLM features`,
+      "ai artificial intelligence llm genai generative agentic agent agents rag retrieval mcp model context protocol langchain langgraph prompt embeddings vector openai claude gemini deepseek openrouter evals guardrails",
+    answer: `Vaibhav works with agentic AI: ${labels(["rag", "agents", "langchain", "langgraph", "mcp", "toolcalling", "embeddings", "pgvector", "openai", "claude", "gemini", "deepseek", "openrouter"])}.\n• RAG pipelines with embeddings and vector search\n• Agents with tool calling, planning and human-in-the-loop control\n• MCP servers to give agents safe access to tools and data\n• Multi-model LLM routing through the OpenRouter API (OpenAI, Claude, Gemini, DeepSeek)\n• Evals and guardrails for reliable LLM features`,
     links: [{ label: "AI skills", href: "/#skills" }],
   });
 
