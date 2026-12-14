@@ -16,7 +16,7 @@ Live: [vaibhavmore.in](https://vaibhavmore.in)
 | Contact  | EmailJS (browser-safe public keys)                            |
 | AI       | Local BM25 retrieval + optional streaming LLM proxy (Workers) |
 | Quality  | ESLint 10 (flat), Prettier, Vitest + Testing Library          |
-| Delivery | GitHub Actions → GitHub Pages, or Docker + nginx              |
+| Delivery | Netlify (netlify.toml), GitHub Actions CI, or Docker + nginx  |
 
 ## Getting started
 
@@ -108,7 +108,9 @@ Built to load fast on weak connections:
 
 ## Deployment
 
-**GitHub Pages (CI):** in _Settings → Pages_ set the source to **GitHub Actions**. `.github/workflows/ci.yml` lints, typechecks, tests and deploys on every push to `main`/`master`. Add `VITE_EMAILJS_*` as repository **secrets** and `VITE_AI_ENDPOINT` as a repository **variable**. The `CNAME` in `public/` keeps the custom domain.
+**Netlify (production):** the site is built and deployed by Netlify from `master`, configured by `netlify.toml` (`pnpm build`, publish `dist`, SPA redirect, long-lived caching for hashed assets). Set the build variables in _Site configuration → Environment variables_: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` (the legacy `REACT_APP_EMAILJS_*` names still work) and optionally `VITE_AI_ENDPOINT`. Netlify's own build settings are overridden by `netlify.toml`.
+
+**CI:** `.github/workflows/ci.yml` lints, typechecks, tests and builds every push and pull request. It does not deploy.
 
 **Docker:**
 
@@ -116,7 +118,7 @@ Built to load fast on weak connections:
 docker compose up --build   # http://localhost:3001
 ```
 
-Deep links (`/projects`) work on Pages through a generated `404.html` fallback, and old `/#/projects` URLs are redirected automatically.
+Deep links (`/projects`) work on Netlify through the redirect in `netlify.toml` (and on static hosts that serve `404.html` through a generated copy of `index.html`). Old `/#/projects` URLs are redirected automatically.
 
 `.github/workflows/refresh-data.yml` opens a weekly PR with fresh open-source activity (requires a `GH_DATA_TOKEN` secret).
 
