@@ -22,6 +22,7 @@
     "coverage": "vitest run --coverage",
     "data:github": "node scripts/fetch-github-data.mjs",
     "icons:build": "node scripts/build-icons.mjs",
+    "icons:pwa": "node scripts/build-pwa-icons.mjs",
     "assets:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
