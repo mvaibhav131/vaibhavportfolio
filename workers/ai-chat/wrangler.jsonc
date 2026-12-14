@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-ai-chat",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "ai": { "binding": "AI" },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://vaibhavmore.in,https://mvaibhav131.github.io,http://localhost:5173,http://localhost:4173",
+  },
+}

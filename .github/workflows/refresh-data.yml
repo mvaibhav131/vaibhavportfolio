@@ -1,0 +1,34 @@
+name: Refresh GitHub data
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # GH_DATA_TOKEN: a personal access token that can read your public PRs/issues (including other orgs).
+      - run: pnpm data:github
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_DATA_TOKEN }}
+          GITHUB_USERNAME: mvaibhav131
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/refresh-github-data
+          commit-message: "chore: refresh open-source activity data"
+          title: "chore: refresh open-source activity data"
+          body: Automated weekly refresh of src/data/generated/*.json.
+          add-paths: src/data/generated/*.json

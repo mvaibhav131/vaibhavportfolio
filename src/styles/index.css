@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── Design tokens ───────────── */
+:root {
+  color-scheme: light;
+  --bg: oklch(0.985 0.004 275);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.008 275);
+  --border: oklch(0.2 0.03 275 / 0.12);
+  --fg: oklch(0.2 0.025 275);
+  --muted: oklch(0.48 0.025 275);
+
+  --accent-l: 0.56;
+  --accent-c: 0.21;
+  --accent-fg: oklch(0.99 0 0);
+  --h1: 290;
+  --h2: 335;
+  --shadow-color: oklch(0.3 0.05 275 / 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: oklch(0.145 0.018 280);
+  --surface: oklch(0.19 0.022 280);
+  --surface-2: oklch(0.23 0.026 280);
+  --border: oklch(1 0 0 / 0.09);
+  --fg: oklch(0.965 0.008 275);
+  --muted: oklch(0.72 0.022 275);
+
+  --accent-l: 0.74;
+  --accent-c: 0.18;
+  --accent-fg: oklch(0.16 0.02 280);
+  --shadow-color: oklch(0 0 0 / 0.45);
+}
+
+/* Accent palettes: only hue/chroma/lightness differ, so light and dark stay consistent. */
+[data-accent="violet"] {
+  --h1: 290;
+  --h2: 335;
+}
+[data-accent="blue"] {
+  --h1: 255;
+  --h2: 215;
+}
+[data-accent="emerald"] {
+  --h1: 160;
+  --h2: 125;
+  --accent-c: 0.16;
+}
+[data-accent="rose"] {
+  --h1: 15;
+  --h2: 50;
+}
+[data-accent="amber"] {
+  --h1: 75;
+  --h2: 40;
+  --accent-c: 0.17;
+}
+[data-accent="cyan"] {
+  --h1: 205;
+  --h2: 255;
+  --accent-c: 0.13;
+}
+:root[data-accent="amber"] {
+  --accent-l: 0.66;
+  --accent-fg: oklch(0.2 0.03 60);
+}
+:root[data-accent="emerald"] {
+  --accent-l: 0.58;
+}
+:root[data-accent="cyan"] {
+  --accent-l: 0.58;
+}
+
+:root,
+.dark {
+  --accent: oklch(var(--accent-l) var(--accent-c) var(--h1));
+  --accent-2: oklch(var(--accent-l) var(--accent-c) var(--h2));
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+
+  --radius-card: 1.25rem;
+  --shadow-card:
+    0 1px 0 0 oklch(1 0 0 / 0.04) inset, 0 12px 40px -12px var(--shadow-color);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-pop-in: pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scale-in: scale-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes ping-slow {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  /* Dotted grid that fades out toward the edges, plus a soft accent glow at the top. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        42rem 26rem at 50% -6%,
+        color-mix(in oklab, var(--accent) 20%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        color-mix(in oklab, var(--fg) 14%, transparent) 1px,
+        transparent 1.2px
+      );
+    background-size:
+      100% 100%,
+      22px 22px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 25%,
+      #000 35%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  button,
+  a,
+  summary,
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ───────────── Utilities ───────────── */
+/* Bento tile: hairline border, soft surface and a cursor-following spotlight (see useSpotlight). */
+@utility tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--accent) 18%, transparent),
+      transparent 55%
+    );
+  }
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Small mono label used for section eyebrows and tile captions. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--border);
+}
+
+/* Header bar: more opaque than `glass` so page text scrolling underneath never reads through it. */
+@utility glass-bar {
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--border);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(110deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-accent {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+@utility fluid-h1 {
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@utility fluid-h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Shimmering placeholder shown while images or routes load. */
+@utility skeleton {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--fg) 9%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

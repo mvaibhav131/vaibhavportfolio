@@ -1,136 +1,125 @@
 # Vaibhav More — Portfolio
 
-A modern, fully responsive developer portfolio built with **React 18 + TypeScript**.
+Modern, mobile-first developer portfolio with a Light/Dark/System theme, six accent colours, a command palette (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>) and an AI assistant grounded in the portfolio's own data.
 
-Live: [vaibhavmore.in](http://vaibhavmore.in)
+Live: [vaibhavmore.in](https://vaibhavmore.in)
 
----
+## Stack
 
-## Tech Stack
+| Concern  | Choice                                                        |
+| -------- | ------------------------------------------------------------- |
+| Build    | Vite 8, TypeScript 6 (strict), pnpm                           |
+| UI       | React 19, Tailwind CSS v4 (CSS-first design tokens), Lucide   |
+| Routing  | React Router (BrowserRouter, route-level code splitting)      |
+| State    | Zustand 5 (theme + UI overlays)                               |
+| Icons    | Iconify, bundled at build time (no runtime API calls)         |
+| Contact  | EmailJS (browser-safe public keys)                            |
+| AI       | Local BM25 retrieval + optional streaming LLM proxy (Workers) |
+| Quality  | ESLint 10 (flat), Prettier, Vitest + Testing Library          |
+| Delivery | GitHub Actions → GitHub Pages, or Docker + nginx              |
 
-| Layer | Tech |
-|---|---|
-| UI | React 18, TypeScript, SCSS |
-| Routing | React Router v6 |
-| State | Zustand (theme persistence) |
-| Styling | styled-components, CSS variables |
-| Charts | Chart.js v4 + react-chartjs-2 v5 |
-| Chatbot | react-chatbotify v2 |
-| Contact | EmailJS + CallMeBot (WhatsApp) |
-| Deploy | GitHub Pages via gh-pages |
+## Getting started
 
----
-
-## Sections
-
-- About & Summary
-- Skills & Tech Stack
-- Work Experience
-- Open Source Projects (GitHub API)
-- Certifications
-- Education
-- Blogs
-- Contact (with live form ? email + WhatsApp notification)
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Node.js 22+** (use `nvm` — `nvm install 22 && nvm use 22`)
-- npm 10+
-
-### Install & Run
+Requires Node 22+ and [pnpm](https://pnpm.io) (`corepack enable` is enough).
 
 ```bash
-git clone https://github.com/mvaibhav131/vaibhavportfolio.git
-cd vaibhavportfolio
-npm install --legacy-peer-deps
-npm start
+pnpm install
+pnpm dev          # http://localhost:5173
 ```
 
-### Build
+| Script                             | What it does                                                |
+| ---------------------------------- | ----------------------------------------------------------- |
+| `pnpm build`                       | Typecheck + production build into `dist/`                   |
+| `pnpm preview`                     | Serve the production build locally                          |
+| `pnpm lint` / `typecheck` / `test` | Quality gates (also run in CI)                              |
+| `pnpm icons:build`                 | Re-bundle Iconify icons after adding a new icon id          |
+| `pnpm data:github`                 | Refresh open-source PR/issue data (needs `GITHUB_TOKEN`)    |
+| `pnpm assets:optimize`             | Generate WebP posters/logos (CI runs it before every build) |
 
-```bash
-npm run build
-```
-
-### Test
-
-```bash
-npm test                  # run all tests
-npm run test:coverage     # run with coverage report
-```
-
-### Deploy (GitHub Pages)
-
-```bash
-npm run deploy
-```
-
----
-
-## Configuration
-
-### 1. Portfolio data
-
-Edit `src/portfolio.js` — all personal info, experience, projects, certifications live here.
-
-### 2. Theme
-
-Edit `src/theme.js` — add or modify color themes. The toggle is in the footer.
-
-### 3. Contact form (EmailJS + WhatsApp)
-
-Create a `.env` file in the root:
-
-```env
-REACT_APP_EMAILJS_SERVICE_ID=service_xxxxx
-REACT_APP_EMAILJS_TEMPLATE_ID=template_xxxxx
-REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
-
-# WhatsApp (optional — CallMeBot)
-REACT_APP_CALLMEBOT_PHONE=91XXXXXXXXXX
-REACT_APP_CALLMEBOT_APIKEY=your_apikey
-```
-
-**EmailJS setup:** [emailjs.com](https://emailjs.com) ? free 200 emails/month
-
-**WhatsApp setup:** Send `I allow callmebot to send me messages` to +34 621 331 709 on WhatsApp to get your API key.
-
-### 4. GitHub data
-
-Run `node git_data_fetcher.mjs` to update GitHub stats cached in `src/shared/`.
-
----
-
-## Project Structure
+## Project structure
 
 ```
 src/
-+-- components/       # Reusable UI components (.tsx + .scss)
-+-- containers/       # Feature sections (experience, skills, etc.)
-+-- pages/            # Route-level pages (home, contact, education…)
-+-- shared/           # Static JSON data (GitHub, contact)
-+-- store/            # Zustand theme store
-+-- portfolio.ts      # All personal portfolio data
-+-- theme.ts          # Color theme definitions
-+-- App.tsx           # Root component
+├── app/            App shell: router, layout, navigation
+├── components/
+│   ├── layout/     Navbar, mobile tab bar + sheet, footer, theme controls
+│   └── ui/         Design-system primitives (Button, Card, Section, Dialog, …)
+├── features/       One folder per page/feature
+│   ├── home/  experience/  education/  projects/  opensource/  contact/
+│   └── assistant/  Knowledge base, BM25 search, streaming client, chat UI, command palette
+├── data/           Typed content — edit these files to update the site
+│   └── generated/  Machine-generated (GitHub activity, bundled icons)
+├── hooks/  lib/  store/  styles/  test/
+workers/ai-chat/    Optional Cloudflare Worker for the live-AI assistant
+scripts/            Icon bundling, GitHub data fetch, image optimisation
 ```
 
-Each component folder follows the pattern:
-```
-ComponentName/
-+-- ComponentName.tsx
-+-- ComponentName.scss
-+-- ComponentName.types.ts
-+-- ComponentName.test.tsx
-+-- index.ts
+### Updating content
+
+Everything shown on the site lives in `src/data/` as typed modules — no component edits needed:
+
+- `profile.ts` — name, bio, socials, resume link
+- `experience.ts`, `education.ts`, `projects.ts`, `skills.ts`
+- In `projects.ts`, projects are listed in display order — put the best first (the mobile view shows the first four as cards). `featured: true` shows a project on the home page; `role` and `highlights` add a short case study.
+- `tech.ts` — one registry of technologies (label + icon) reused everywhere
+
+The AI assistant builds its knowledge base from the same files, so answers stay in sync automatically. After adding a new icon id run `pnpm icons:build`.
+
+## Theming
+
+Design tokens are CSS variables in `src/styles/index.css`. Mode (`light`/`dark`/`system`) toggles the `dark` class on `<html>`; the accent is a hue pair set through `data-accent`. A tiny inline script in `index.html` applies the saved theme before first paint to avoid a flash.
+
+## Configuration
+
+Create a `.env` file (never commit it). All variables are public, build-time values:
+
+| Variable                                                   | Purpose                                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------ |
+| `VITE_EMAILJS_SERVICE_ID` / `_TEMPLATE_ID` / `_PUBLIC_KEY` | Contact form. Without them the form opens `mailto:` instead. |
+| `VITE_AI_ENDPOINT`                                         | URL of the optional AI proxy (below)                         |
+| `GITHUB_TOKEN`, `GITHUB_USERNAME`                          | Used only by `pnpm data:github`; never shipped               |
+
+The old `REACT_APP_EMAILJS_*` names are still read as a fallback.
+
+> **Secrets stay out of the bundle.** Anything prefixed `VITE_` is visible to every visitor. Do not put private API keys (WhatsApp/CallMeBot, GitHub tokens, LLM keys) in the client — route them through a server or Worker.
+
+## AI assistant
+
+Works out of the box with **no backend**: questions are matched against the portfolio's knowledge base with BM25 + synonym expansion and answered from the best chunks.
+
+For free-form, streaming answers deploy the included Worker (Cloudflare Workers AI — no API key):
+
+```bash
+cd workers/ai-chat
+pnpm dlx wrangler deploy
 ```
 
----
+Then set `VITE_AI_ENDPOINT` to the Worker URL and rebuild. The client sends only the question plus retrieved context; the Worker enforces the system prompt, input limits and an origin allow-list (`ALLOWED_ORIGINS` in `wrangler.jsonc`). If the Worker is unreachable the assistant silently falls back to local answers.
+
+## Performance & offline
+
+Built to load fast on weak connections:
+
+- **Instant pages.** Each page is its own chunk, loaded before first paint, on link hover/touch and while idle (`src/app/routes.ts`), so navigating never shows a loading skeleton. A failed chunk shows a "Try again" screen instead of a blank page.
+- **Works offline.** A Workbox service worker (`vite-plugin-pwa`) precaches the app shell, every page chunk, the Latin fonts and the portrait on the first visit, caches images as they are viewed, and serves deep links offline. Updates wait for the visitor ("A new version is ready · Reload"), so an open tab never loses its code. Skipped on data-saver connections.
+- **Data-saver aware.** On `Save-Data` or 2G connections (`src/lib/network.ts`) the site skips background prefetching, the service worker and analytics, drops the splash delay and shows project previews behind a "Load preview" tap.
+- **Lean images.** `pnpm assets:optimize` writes `.webp` siblings (posters at 1200 px and a 640 px phone size, large logos at 640 px). The app uses them automatically when they exist and falls back to the original PNG/JPG, so commit the generated files or let CI create them.
+- **Small first load.** Fonts are self-hosted and the Latin files are preloaded, icons are bundled at build time, analytics loads after the page is interactive, and the launch splash shows your photo so mobile never opens on a blank screen.
+
+## Deployment
+
+**GitHub Pages (CI):** in _Settings → Pages_ set the source to **GitHub Actions**. `.github/workflows/ci.yml` lints, typechecks, tests and deploys on every push to `main`/`master`. Add `VITE_EMAILJS_*` as repository **secrets** and `VITE_AI_ENDPOINT` as a repository **variable**. The `CNAME` in `public/` keeps the custom domain.
+
+**Docker:**
+
+```bash
+docker compose up --build   # http://localhost:3001
+```
+
+Deep links (`/projects`) work on Pages through a generated `404.html` fallback, and old `/#/projects` URLs are redirected automatically.
+
+`.github/workflows/refresh-data.yml` opens a weekly PR with fresh open-source activity (requires a `GH_DATA_TOKEN` secret).
 
 ## License
 
-MIT
+[MIT](LICENSE)
