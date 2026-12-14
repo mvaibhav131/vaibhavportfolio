@@ -8,7 +8,7 @@ import { profile, socials } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="relative mt-10 overflow-hidden border-t border-border pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <footer className="relative mt-10 overflow-hidden border-t border-border">
       <Container className="grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
           <p className="font-display text-xl font-bold">
@@ -64,13 +64,14 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="pointer-events-none -mb-[0.2em] text-gradient [mask-image:linear-gradient(to_bottom,#000_35%,transparent_95%)] text-center font-display text-[clamp(2.5rem,11.5vw,12rem)] leading-none font-bold tracking-tighter opacity-30 select-none dark:opacity-40"
+        className="pointer-events-none mb-4 text-gradient text-center font-display text-[clamp(2.5rem,11.5vw,12rem)] leading-none font-bold tracking-normal opacity-30 select-none dark:opacity-40"
       >
         {profile.name.toUpperCase()}
       </p>
 
+      {/* On mobile the bar also reserves room for the fixed tab bar (about 70px) plus a small gap. */}
       <div className="relative border-t border-border bg-bg/70">
-        <Container className="py-5 pr-20 text-xs text-fg/65 lg:pr-8">
+        <Container className="pt-4 pr-20 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-xs text-fg/65 lg:py-5 lg:pr-8">
           © {new Date().getFullYear()} {profile.name}. All rights reserved.
         </Container>
       </div>
