@@ -27,15 +27,16 @@ pnpm install
 pnpm dev          # http://localhost:5173
 ```
 
-| Script                             | What it does                                                |
-| ---------------------------------- | ----------------------------------------------------------- |
-| `pnpm build`                       | Typecheck + production build into `dist/`                   |
-| `pnpm preview`                     | Serve the production build locally                          |
-| `pnpm lint` / `typecheck` / `test` | Quality gates (also run in CI)                              |
-| `pnpm icons:build`                 | Re-bundle Iconify icons after adding a new icon id          |
-| `pnpm icons:pwa`                   | Regenerate the install/home-screen icons from the VM badge  |
-| `pnpm data:github`                 | Refresh open-source PR/issue data (needs `GITHUB_TOKEN`)    |
-| `pnpm assets:optimize`             | Generate WebP posters/logos (CI runs it before every build) |
+| Script                             | What it does                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm build`                       | Typecheck + production build into `dist/`                                             |
+| `pnpm preview`                     | Serve the production build locally                                                    |
+| `pnpm lint` / `typecheck` / `test` | Quality gates (also run in CI)                                                        |
+| `pnpm icons:build`                 | Re-bundle Iconify icons after adding a new icon id                                    |
+| `pnpm icons:pwa`                   | Regenerate the install icons (VM badge) and the ms-icon tiles (profile photo)         |
+| `pnpm og:image`                    | Re-capture the link-preview image `desc.png` from the running site (`pnpm dev` first) |
+| `pnpm data:github`                 | Refresh open-source PR/issue data (needs `GITHUB_TOKEN`)                              |
+| `pnpm assets:optimize`             | Generate WebP posters/logos (CI runs it before every build)                           |
 
 ## Project structure
 
