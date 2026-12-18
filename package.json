@@ -24,6 +24,7 @@
     "icons:build": "node scripts/build-icons.mjs",
     "icons:pwa": "node scripts/build-pwa-icons.mjs",
     "og:image": "node scripts/build-og-image.mjs",
+    "resume:pdf": "node scripts/build-resume-html.mjs && node scripts/build-resume-pdf.mjs",
     "assets:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
@@ -41,6 +42,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/inter": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

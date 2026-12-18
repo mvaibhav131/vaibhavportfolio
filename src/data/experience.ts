@@ -75,7 +75,7 @@ export const experience: ExperienceItem[] = [
     company: "GrowthPal Technologies",
     companyUrl: "https://www.growthpal.com/",
     logo: "growthpal_logo.jpeg",
-    start: "2022-10",
+    start: "2022-11",
     end: "2023-05",
     location: "Pune, Maharashtra",
     summary:
@@ -95,11 +95,11 @@ export const experience: ExperienceItem[] = [
     company: "Cognizant Technology Solutions",
     companyUrl: "https://www.cognizant.com/",
     logo: "cognizant_logo.jpeg",
-    start: "2022-02",
+    start: "2021-08",
     end: "2022-10",
     location: "Pune, Maharashtra (Remote)",
     summary:
-      "Focused on database design and management for enterprise-scale applications.",
+      "Started as a six-month intern (Aug 2021 - Feb 2022), then joined full-time in Feb 2022, focused on database design and management for enterprise-scale applications.",
     highlights: [
       "Wrote complex SQL queries and stored procedures and optimised data pipelines across Oracle, MySQL and MongoDB.",
       "Analysed data requirements with senior engineers to improve query performance and data integrity.",
