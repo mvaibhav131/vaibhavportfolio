@@ -1,7 +1,7 @@
 {
   "name": "vaibhavportfolio",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Vaibhav More - Full Stack Developer portfolio",
   "type": "module",
   "packageManager": "pnpm@10.34.7",
