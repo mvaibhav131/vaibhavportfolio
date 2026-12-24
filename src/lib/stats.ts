@@ -1,5 +1,4 @@
 import { experience } from "@/data/experience";
-import { pullRequests } from "@/data/opensource";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -19,12 +18,20 @@ export function getCompanies(): string[] {
   ];
 }
 
+/** Distinct technologies used across roles and projects. */
+export function getTechCount(): number {
+  return new Set([
+    ...experience.flatMap((item) => item.tech ?? []),
+    ...projects.flatMap((project) => project.stack),
+  ]).size;
+}
+
 export function getStats(): Stat[] {
   return [
     { label: "Years of experience", value: profile.yearsOfExperience, suffix: "+" },
     { label: "Projects delivered", value: projects.length, suffix: "" },
     { label: "Companies", value: getCompanies().length, suffix: "" },
-    { label: "Open-source PRs merged", value: pullRequests.merged, suffix: "" },
+    { label: "Technologies used", value: getTechCount(), suffix: "" },
   ];
 }
 

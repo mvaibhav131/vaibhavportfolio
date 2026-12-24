@@ -7,7 +7,6 @@ import { Container } from "@/components/ui/Section";
 import { TechGlyph } from "@/components/ui/Tech";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { experience } from "@/data/experience";
-import { pullRequests } from "@/data/opensource";
 import { profile, socials } from "@/data/profile";
 import { getTech } from "@/data/tech";
 import { projects } from "@/data/projects";
@@ -15,7 +14,7 @@ import { useLocalTime } from "@/hooks/useLocalTime";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { imageUrl } from "@/lib/assets";
 import { cn } from "@/lib/cn";
-import { getCompanies } from "@/lib/stats";
+import { getCompanies, getTechCount } from "@/lib/stats";
 import { AiMarquee } from "./AiMarquee";
 import { AskBar } from "./AskBar";
 
@@ -259,7 +258,7 @@ export function Hero() {
               <b className="font-semibold text-fg">{getCompanies().length}</b> companies
             </li>
             <li>
-              <b className="font-semibold text-fg">{pullRequests.merged}</b> PRs merged
+              <b className="font-semibold text-fg">{getTechCount()}</b> technologies
             </li>
           </ul>
         </div>
