@@ -51,7 +51,7 @@ export default function EducationPage() {
       />
 
       <Section className="pt-4">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {degrees.map((degree, index) => (
             <Reveal key={degree.id} delay={index * 0.08} className="h-full">
               <Card className="flex h-full flex-col gap-4 p-6">

@@ -25,7 +25,7 @@ export const profile = {
     "Beyond code I focus on architecture and leadership: clean architecture and SOLID, design reviews, mentoring engineers and raising the quality bar through testing and CI/CD — across fintech, energy, EdTech and research-funding products at Kerv, Esyasoft, GrowthPal and Cognizant.",
   ],
   location: "Pune, Maharashtra, India",
-  email: "vaibhavmore24051997@gmail.com",
+  email: "mvaibhav131@gmail.com",
   site: "https://vaibhavmore.in",
   github: "mvaibhav131",
   resumeUrl:

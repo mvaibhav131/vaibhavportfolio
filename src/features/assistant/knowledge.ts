@@ -109,8 +109,8 @@ export function buildKnowledge(): KnowledgeChunk[] {
     chunks.push({
       id: `exp-${item.id}`,
       title: `${item.role} at ${item.company}`,
-      keywords: `${item.company} ${labels(item.tech ?? [])} ${item.location}`,
-      answer: `${item.role} at ${item.company} (${formatPeriod(item.start, item.end)}, ${item.location}). ${item.summary}\n${item.highlights.map((h) => `• ${h}`).join("\n")}`,
+      keywords: `${item.company} ${item.legalName ?? ""} ${labels(item.tech ?? [])} ${item.location}`,
+      answer: `${item.role} at ${item.company}${item.legalName ? ` (${item.legalName})` : ""} (${formatPeriod(item.start, item.end)}, ${item.location}). ${item.summary}\n${item.highlights.map((h) => `• ${h}`).join("\n")}`,
       links: [{ label: `${item.company} details`, href: "/experience" }],
     });
   }
@@ -198,7 +198,9 @@ export function buildKnowledge(): KnowledgeChunk[] {
     title: "Education and degrees",
     keywords:
       "education degree college university school study studied diploma engineering sppu msbte masai bootcamp",
-    answer: `${degrees.map((d) => `• ${d.title} — ${d.institution} (${d.period})`).join("\n")}\n• Full Stack Bootcamp — Masai School (2021–2022)`,
+    answer: degrees
+      .map((d) => `• ${d.title} — ${d.institution} (${d.period})`)
+      .join("\n"),
     links: [{ label: "Education", href: "/education" }],
   });
 

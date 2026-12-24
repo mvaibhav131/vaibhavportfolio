@@ -70,7 +70,7 @@ The AI assistant builds its knowledge base from the same files, so answers stay 
 
 ## Theming
 
-Design tokens are CSS variables in `src/styles/index.css`. Mode (`light`/`dark`/`system`) toggles the `dark` class on `<html>`; the accent is a hue pair set through `data-accent`. A tiny inline script in `index.html` applies the saved theme before first paint to avoid a flash.
+Design tokens are CSS variables in `src/styles/index.css`. Mode (`light`/`dark`/`system`, default `system`) toggles the `dark` class on `<html>`; the accent is a hue pair set through `data-accent`. A tiny inline script in `index.html` applies the saved theme before first paint to avoid a flash.
 
 ## Configuration
 

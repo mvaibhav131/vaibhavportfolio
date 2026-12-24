@@ -21,6 +21,9 @@ import { AskBar } from "./AskBar";
 
 const photoFile = "vaibhavmore_hd.png";
 
+const heroSocialIds = ["github", "linkedin", "email", "youtube", "gitlab", "twitter"];
+const heroSocials = heroSocialIds.flatMap((id) => socials.find((s) => s.id === id) ?? []);
+
 const orbit = [
   { id: "claude", position: "-top-3 -left-5", size: "size-14", glyph: 32, delay: "0s" },
   {
@@ -152,7 +155,7 @@ function ProfileTile() {
         </div>
 
         <ul className="flex flex-wrap justify-center gap-2" aria-label="Social links">
-          {socials.slice(0, 5).map(({ id, name, href, icon }) => (
+          {heroSocials.map(({ id, name, href, icon }) => (
             <li key={id}>
               <Tooltip label={name}>
                 <a

@@ -23,7 +23,7 @@ interface ThemeState {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      mode: "dark",
+      mode: "system",
       accent: "violet",
       setMode: (mode) => set({ mode }),
       setAccent: (accent) => set({ accent }),

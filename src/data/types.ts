@@ -33,6 +33,8 @@ export interface ExperienceItem {
   kind: ExperienceKind;
   role: string;
   company: string;
+  /** Registered employer name when it differs from the brand, shown beside the company. */
+  legalName?: string;
   companyUrl: string;
   logo: string;
   /** ISO year-month, e.g. "2023-06". */

@@ -58,6 +58,11 @@ export function ExperienceCard({
           >
             {item.company}
           </a>
+          {item.legalName && (
+            <span className="ml-1.5 text-xs text-muted sm:text-sm">
+              ({item.legalName})
+            </span>
+          )}
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted sm:text-sm">
             <span>
               {formatPeriod(item.start, item.end)} ·{" "}

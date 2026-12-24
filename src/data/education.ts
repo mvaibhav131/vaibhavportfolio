@@ -27,12 +27,25 @@ export const degrees: Degree[] = [
       "Took part in technical workshops and hands-on projects that sharpened analytical and coding skills.",
     ],
   },
+  {
+    id: "masai",
+    title: "Full Stack Web Development Program",
+    institution: "Masai School",
+    logo: "masai_logo.png",
+    period: "2020 – 2021",
+    url: "https://www.masaischool.com/",
+    highlights: [
+      "Full-time, hands-on learning in JavaScript (ES6+), React, Node.js, Express, MongoDB and REST APIs.",
+      "Built and deployed end-to-end web applications with Git, agile workflows and peer code reviews.",
+      "Strengthened data structures, algorithms, problem solving and system design fundamentals.",
+    ],
+  },
 ];
 
 export const certifications: Certification[] = [
   {
     id: "masai-fullstack",
-    title: "Full Stack Development",
+    title: "Full Stack Web Development",
     issuer: "Masai School",
     logo: "masai_logo.png",
     url: "https://drive.google.com/file/d/1aEBsZLv6HWkKpuVgrAxdXsyShaGEDGjV/view?usp=sharing",

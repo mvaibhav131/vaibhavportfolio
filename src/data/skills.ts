@@ -114,10 +114,10 @@ export const skills: SkillCategory[] = [
     label: "Cloud & DevOps",
     blurb: "Multi-cloud delivery on Azure and AWS, with pipelines you can trust.",
     keywords:
-      "cloud azure aws multi cloud devops ci cd pipeline bamboo terraform iac infrastructure",
+      "cloud azure aws multi cloud devops ci cd pipeline bamboo terraform iac infrastructure feature flags",
     highlights: [
       "Multi-cloud delivery on Azure and AWS (plus GCP exposure): secure, scalable, cost-aware infrastructure.",
-      "CI/CD pipelines with Atlassian Bamboo and GitHub Actions: automated build, test, quality gates (SonarQube) and deployments.",
+      "CI/CD pipelines with Atlassian Bamboo and GitHub Actions: automated build, test, quality gates (SonarQube), feature flags for controlled releases and deployments.",
       "Infrastructure as code with Terraform for repeatable environments across cloud providers.",
       "Event-driven serverless applications using AWS Lambda, API Gateway, SQS, S3 and EC2.",
       "Containerising with Docker and orchestrating deployments on Kubernetes.",

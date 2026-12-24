@@ -32,10 +32,10 @@ export const projects: Project[] = [
     featured: true,
     role: "Senior engineer · architecture & delivery",
     highlights: [
-      "Full-stack TypeScript: React + Vite front end and Node.js services built on Fastify, with strict types end to end.",
+      "Own architecture and delivery of a full-stack TypeScript platform: React + Vite front end and Node.js services on Fastify, with strict types end to end.",
       "Multi-cloud on Azure and AWS, provisioned with Terraform; event-driven and serverless components for availability and fault tolerance.",
       "Bamboo CI/CD pipelines with automated build, test, security and SonarQube quality gates across environments.",
-      "BDD with Cucumber and Playwright end-to-end tests, plus MCP-powered AI tooling that speeds up engineering workflows.",
+      "BDD with Cucumber and Playwright end-to-end tests, plus MCP-powered agentic AI tooling that speeds up engineering workflows.",
     ],
   },
   {
@@ -163,6 +163,12 @@ export const projects: Project[] = [
       "figma",
     ],
     featured: true,
+    role: "Senior engineer · front-end architecture",
+    highlights: [
+      "AI analytics dashboards for global energy-transition projects, with data-heavy views over robust backend services.",
+      "Next.js, React, TypeScript and Redux front end, built on a shared UI component library (Ant Design, Sass).",
+      "Node.js and Express REST APIs on MySQL, containerised with Docker, deployed on AWS and documented with Swagger.",
+    ],
   },
   {
     id: "aptutors",

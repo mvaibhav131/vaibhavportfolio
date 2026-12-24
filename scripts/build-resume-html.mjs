@@ -9,7 +9,7 @@
  * reads straight down in the order a parser expects, with real text, standard headings, no tables and no images
  * (the icons are decorative SVG).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // The years of experience come from the same CAREER_START the site uses, so the resume and the site never drift
 // apart and nothing here needs editing when a new year rolls over. Same maths as yearsSince() in src/lib/format.ts.
@@ -60,15 +60,15 @@ const core =
 
 const roles = [
   {
-    company: "Kerv Digital",
+    company: 'Kerv Digital <span class="aka">(Cloudthing India Pvt Ltd)</span>',
     title: "Senior Software Engineer",
     when: "Dec 2025 - Present",
     points: [
-      "Architect <b>TypeScript</b> platform: <b>React</b>, Vite, <b>Node.js</b>, <b>Fastify</b>",
-      "<b>Azure + AWS</b>, <b>Terraform</b>; event-driven, <b>serverless</b> services",
-      "<b>Bamboo</b> CI/CD, <b>SonarQube</b> gates; <b>Cucumber</b>, <b>Playwright</b> E2E",
-      "<b>AI-first</b>: Cursor, Copilot, Claude; <b>MCP</b>, <b>RAG</b>, <b>tool calling</b>",
-      "<b>System design</b>, <b>code reviews</b>, <b>mentoring</b>, sprint delivery",
+      "<b>Lead architecture</b>: <b>TypeScript</b>, <b>React</b>, Vite, <b>Node.js</b>, <b>Fastify</b> APIs",
+      "<b>Azure + AWS</b>, <b>Terraform</b> IaC; event-driven, <b>serverless</b> services",
+      "<b>Bamboo</b> CI/CD, <b>SonarQube</b> gates, <b>feature flags</b>; <b>Playwright</b> E2E",
+      "<b>AI-first</b>: Cursor, Copilot, Claude Code; <b>agentic AI</b>, <b>MCP</b>, <b>RAG</b>, <b>LLMs</b>",
+      "<b>Lead system design</b> decisions; <b>code reviews</b>, <b>mentoring</b>, sprints",
     ],
   },
   {
@@ -105,20 +105,22 @@ const projects = [
   {
     name: "UKRI Research Funding Platform",
     link: "https://www.ukri.org/",
+    tag: "Government · Research &amp; Innovation",
     points: [
-      "Full-stack <b>TypeScript</b>: React, Vite, Node.js, <b>Fastify</b>",
-      "<b>Azure + AWS</b> multi-cloud with <b>Terraform</b>; <b>serverless</b>",
-      "<b>Bamboo</b> CI/CD, <b>SonarQube</b> gates; <b>Cucumber</b>, <b>Playwright</b>",
-      "<b>MCP</b>-powered AI tooling for faster, safer delivery",
+      "Own <b>architecture</b> &amp; delivery: <b>TypeScript</b>, React, Vite, <b>Fastify</b>",
+      "<b>Azure + AWS</b> multi-cloud via <b>Terraform</b>; event-driven, <b>serverless</b>",
+      "<b>Bamboo</b> CI/CD with <b>SonarQube</b> gates; <b>Cucumber</b>, <b>Playwright</b> E2E",
+      "<b>MCP</b>-powered <b>agentic AI</b> tooling: faster, safer engineering delivery",
     ],
   },
   {
     name: "Meter Data Management System",
     link: "https://esyasoft.com/",
+    tag: "Energy Transition Technologies",
     points: [
-      "AI analytics for global energy-transition projects",
-      "<b>Next.js</b>, React, <b>TypeScript</b>, Redux, Ant Design",
-      "<b>Node.js</b>, Express, <b>MySQL</b>; Docker, <b>AWS</b>, Swagger",
+      "<b>AI analytics</b> dashboards for global energy-transition projects",
+      "<b>Next.js</b>, React, <b>TypeScript</b>, Redux; shared UI component library",
+      "<b>Node.js</b>, Express, <b>MySQL</b> REST APIs; Docker, <b>AWS</b>, Swagger",
     ],
   },
 ];
@@ -148,7 +150,7 @@ const skills = [
   ],
   [
     "Cloud &amp; DevOps",
-    "<b>Azure, AWS, GCP, Terraform, Docker, Kubernetes, CI/CD</b>, EC2, S3, RDS, Lambda, API Gateway, CloudFront, Atlassian Bamboo, GitHub Actions, Nginx",
+    "<b>Azure, AWS, GCP, Terraform, Docker, Kubernetes, CI/CD</b>, Feature Flags, EC2, S3, RDS, Lambda, API Gateway, CloudFront, Atlassian Bamboo, GitHub Actions, Nginx",
   ],
   [
     "Testing &amp; Quality",
@@ -161,15 +163,16 @@ const skills = [
 ];
 
 const education = [
-  ["Bachelor of Engineering", "2017 - 2020", "Savitribai Phule Pune University"],
-  ["Diploma in Engineering", "2015 - 2017", "MSBTE, Maharashtra"],
+  ["Bachelor of Engineering", "Savitribai Phule Pune University", "2017 - 2020"],
+  ["Diploma in Engineering", "MSBTE, Maharashtra", "2015 - 2017"],
+  ["Full Stack Web Development", "Masai School", "2020 - 2021"],
 ];
 
 const certifications = [
-  "Full Stack and DSA, Masai",
   "Docker, Scalar Academy",
   "Kubernetes on GCP, Qwiklabs",
   "Cloud Architecture, Qwiklabs",
+  "DSA, Masai School",
 ];
 
 const html = `<!doctype html>
@@ -387,7 +390,7 @@ const html = `<!doctype html>
       }
 
       .main {
-        gap: 3.6mm;
+        gap: 3mm;
       }
 
       .aside {
@@ -406,14 +409,14 @@ const html = `<!doctype html>
 
       /* ---------- experience ---------- */
       .role + .role {
-        margin-top: 3mm;
+        margin-top: 2.6mm;
       }
 
       .rh {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 2.5mm;
+        gap: 2mm;
       }
 
       .co {
@@ -427,6 +430,12 @@ const html = `<!doctype html>
         color: var(--accent);
         font-size: 8.8pt;
         font-weight: 600;
+      }
+
+      .aka {
+        color: var(--muted);
+        font-size: 7pt;
+        font-weight: 500;
       }
 
       .rm {
@@ -452,7 +461,7 @@ const html = `<!doctype html>
 
       /* ---------- projects ---------- */
       .project + .project {
-        margin-top: 3mm;
+        margin-top: 2.6mm;
       }
 
       .pn {
@@ -490,22 +499,17 @@ const html = `<!doctype html>
         height: 2.8mm;
       }
 
-      /* ---------- education ---------- */
-      .edu-grid {
+      /* ---------- education: one table so degree, school and years line up in columns ---------- */
+      .edu-table {
         display: grid;
-        grid-template-columns: 1.45fr 1fr;
-        column-gap: 6mm;
-      }
-
-      .edu + .edu {
-        margin-top: 1.6mm;
-      }
-
-      .er {
-        display: flex;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 3mm;
+        row-gap: 0.4mm;
         align-items: baseline;
-        justify-content: space-between;
-        gap: 2mm;
+      }
+
+      .edu {
+        display: contents;
       }
 
       .edu h3,
@@ -516,11 +520,20 @@ const html = `<!doctype html>
         line-height: 1.3;
       }
 
-      .edu p,
+      .edu h3 {
+        line-height: 1.35;
+      }
+
       .edu .muted,
       .certs li {
         font-size: 9.2pt;
-        line-height: 1.4;
+        line-height: 1.35;
+      }
+
+      .edu .yr {
+        text-align: right;
+        white-space: nowrap;
+        font-feature-settings: "tnum";
       }
 
       .muted {
@@ -528,11 +541,14 @@ const html = `<!doctype html>
       }
 
       .certs {
-        margin-top: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 6mm;
+        margin-top: 1mm;
       }
 
       .certs li {
-        margin: 0 0 0.8mm;
+        margin: 0 0 0.2mm;
         white-space: nowrap;
       }
 
@@ -610,7 +626,7 @@ ${role.points.map((point) => `                <li>${point}</li>`).join("\n")}
 ${projects
   .map(
     (project) => `            <div class="project">
-              <h3><a class="pn" href="${project.link}">${project.name} ${ARROW}</a></h3>
+              <div class="rh"><h3><a class="pn" href="${project.link}">${project.name} ${ARROW}</a></h3><p class="rm">${project.tag}</p></div>
               <ul>
 ${project.points.map((point) => `                <li>${point}</li>`).join("\n")}
               </ul>
@@ -622,21 +638,20 @@ ${project.points.map((point) => `                <li>${point}</li>`).join("\n")}
 
           <section>
             <h2>Education &amp; Certifications</h2>
-            <div class="edu-grid">
-              <div>
+            <div class="edu-table">
 ${education
   .map(
-    ([degree, dates, school]) => `                <div class="edu">
-                  <div class="er"><h3>${degree}</h3><span class="muted">${dates}</span></div>
-                  <p>${school}</p>
-                </div>`,
+    ([degree, school, dates]) => `              <div class="edu">
+                <h3>${degree}</h3>
+                <span class="muted">${school}</span>
+                <span class="muted yr">${dates}</span>
+              </div>`,
   )
   .join("\n")}
-              </div>
-              <ul class="certs">
-${certifications.map((item) => `                <li>${item}</li>`).join("\n")}
-              </ul>
             </div>
+            <ul class="certs">
+${certifications.map((item) => `              <li>${item}</li>`).join("\n")}
+            </ul>
           </section>
         </main>
 
@@ -664,5 +679,6 @@ ${skills
 </html>
 `;
 
+mkdirSync("resume", { recursive: true });
 writeFileSync("resume/VaibhavMore_Resume.html", html);
 console.log("Wrote resume/VaibhavMore_Resume.html");
